@@ -1,26 +1,276 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN TOKEN REGISTRATION — Tailwind v4 @theme Block
+   Registers CSS-variable–backed tokens as Tailwind utilities.
+   Usage:  bg-surface-primary  text-content-primary  border-divider
+   ═══════════════════════════════════════════════════════════════════ */
+@theme {
+  /* ── Fonts ─────────────────────────────────────────────────────── */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ── Brand Palette (static — don't change with theme) ────────── */
+  --color-brand-cyan: #0EA5E9;
+  --color-brand-teal: #14B8A6;
+
+  /* ── Accent Status Colors (static) ─────────────────────────────── */
+  --color-accent-emerald: #10B981;
+  --color-accent-rose: #EF4444;
+  --color-accent-amber: #F59E0B;
+
+  /* ── Accent Light Backgrounds (static) ─────────────────────────── */
+  --color-accent-emerald-light: rgba(16, 185, 129, 0.1);
+  --color-accent-rose-light: rgba(239, 68, 68, 0.1);
+  --color-accent-amber-light: rgba(245, 158, 11, 0.1);
+  --color-accent-cyan-light: rgba(14, 165, 233, 0.1);
+  --color-accent-teal-light: rgba(20, 184, 166, 0.1);
+
+  /* ── Theme-Switching Semantic Tokens ────────────────────────────
+     These map to CSS custom properties set in :root / html.dark.
+     Tailwind generates classes like: bg-surface-primary, text-content-primary, etc.
+     ──────────────────────────────────────────────────────────────── */
+
+  /* Surfaces */
+  --color-surface-primary: var(--theme-surface-primary);
+  --color-surface-secondary: var(--theme-surface-secondary);
+  --color-surface-tertiary: var(--theme-surface-tertiary);
+  --color-surface-hover: var(--theme-surface-hover);
+  --color-surface-elevated: var(--theme-surface-elevated);
+  --color-surface-overlay: var(--theme-surface-overlay);
+  --color-surface-inset: var(--theme-surface-inset);
+
+  /* Content (text/icons) — using "content" to avoid Tailwind's text-* collision */
+  --color-content-primary: var(--theme-content-primary);
+  --color-content-secondary: var(--theme-content-secondary);
+  --color-content-tertiary: var(--theme-content-tertiary);
+  --color-content-inverted: var(--theme-content-inverted);
+
+  /* Borders & Dividers */
+  --color-divider: var(--theme-divider);
+  --color-divider-subtle: var(--theme-divider-subtle);
+  --color-border-focus: var(--theme-border-focus);
+
+  /* Input Fields */
+  --color-input-bg: var(--theme-input-bg);
+  --color-input-border: var(--theme-input-border);
+  --color-input-text: var(--theme-input-text);
+  --color-input-placeholder: var(--theme-input-placeholder);
+
+  /* Header Chrome */
+  --color-header-bg: var(--theme-header-bg);
+  --color-header-border: var(--theme-header-border);
+
+  /* Primary Action */
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-secondary: var(--theme-secondary);
+
+  /* ── Border Radius Scale ───────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LIGHT THEME (default — Ocean Cyan & Fresh Ice)
+   ═══════════════════════════════════════════════════════════════════ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Brand */
+  --theme-primary: #0EA5E9;
+  --theme-primary-hover: #0284C7;
+  --theme-secondary: #14B8A6;
+
+  /* Surfaces — 3 distinct elevation levels */
+  --theme-surface-primary: #F0F7FF;
+  --theme-surface-secondary: #FFFFFF;
+  --theme-surface-tertiary: #E0F2FE;
+  --theme-surface-hover: #E0F2FE;
+  --theme-surface-elevated: rgba(255, 255, 255, 0.92);
+  --theme-surface-overlay: rgba(10, 25, 47, 0.60);
+  --theme-surface-inset: #F1F5F9;
+
+  /* Content — clear hierarchy */
+  --theme-content-primary: #0F172A;
+  --theme-content-secondary: #334155;
+  --theme-content-tertiary: #64748B;
+  --theme-content-inverted: #FFFFFF;
+
+  /* Borders & Dividers */
+  --theme-divider: #BAE6FD;
+  --theme-divider-subtle: rgba(186, 230, 253, 0.70);
+  --theme-border-focus: #0EA5E9;
+
+  /* Input Fields */
+  --theme-input-bg: rgba(255, 255, 255, 0.85);
+  --theme-input-border: rgba(186, 230, 253, 0.80);
+  --theme-input-text: #0F172A;
+  --theme-input-placeholder: #64748B;
+
+  /* Header Chrome */
+  --theme-header-bg: rgba(255, 255, 255, 0.92);
+  --theme-header-border: rgba(186, 230, 253, 0.70);
+
+  /* Legacy compat (to be phased out) */
+  --theme-border-radius: 14px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ═══════════════════════════════════════════════════════════════════
+   DARK THEME (Deep Abyssal Blue & Glowing Teal)
+   ═══════════════════════════════════════════════════════════════════ */
+html.dark {
+  /* Primary Brand — lighter for dark backgrounds */
+  --theme-primary: #38BDF8;
+  --theme-primary-hover: #0EA5E9;
+  --theme-secondary: #2DD4BF;
+
+  /* Surfaces — Abyssal Blue elevation */
+  --theme-surface-primary: #0A192F;
+  --theme-surface-secondary: #112240;
+  --theme-surface-tertiary: #1B2A4A;
+  --theme-surface-hover: #233554;
+  --theme-surface-elevated: rgba(17, 34, 64, 0.92);
+  --theme-surface-overlay: rgba(5, 12, 24, 0.75);
+  --theme-surface-inset: #0D1F3C;
+
+  /* Content — light-on-dark hierarchy */
+  --theme-content-primary: #F0F9FF;
+  --theme-content-secondary: #94A3B8;
+  --theme-content-tertiary: #64748B;
+  --theme-content-inverted: #0A192F;
+
+  /* Borders — subtle glow separation */
+  --theme-divider: #1E3A8A;
+  --theme-divider-subtle: rgba(30, 58, 138, 0.60);
+  --theme-border-focus: #38BDF8;
+
+  /* Inputs */
+  --theme-input-bg: rgba(27, 42, 74, 0.65);
+  --theme-input-border: rgba(30, 58, 138, 0.60);
+  --theme-input-text: #F0F9FF;
+  --theme-input-placeholder: #64748B;
+
+  /* Header */
+  --theme-header-bg: rgba(17, 34, 64, 0.92);
+  --theme-header-border: #1E3A8A;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ═══════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════════ */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--theme-surface-primary);
+  color: var(--theme-content-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CUSTOM SCROLLBARS
+   ═══════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.25);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.45);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.2);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   COMPONENT UTILITY CLASSES (theme-aware)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Premium Card Styling */
+.theme-card {
+  background-color: var(--theme-surface-secondary);
+  border: 1px solid var(--theme-divider);
+  border-radius: var(--theme-border-radius);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+}
+
+.theme-card:hover {
+  box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.08), 0 8px 10px -6px rgba(14, 165, 233, 0.04);
+}
+
+/* Primary Gradient Button */
+.btn-primary {
+  background-image: linear-gradient(135deg, #0EA5E9, #14B8A6);
+  color: #ffffff;
+  border-radius: calc(var(--theme-border-radius) - 2px);
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background-color: var(--theme-surface-secondary);
+  color: var(--theme-content-primary);
+  border: 1px solid var(--theme-divider);
+  border-radius: calc(var(--theme-border-radius) - 2px);
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--theme-surface-hover);
+  border-color: var(--theme-primary);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--theme-surface-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--theme-divider-subtle);
 }
